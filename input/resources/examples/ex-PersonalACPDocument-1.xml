@@ -20,7 +20,7 @@
   <confidentialityCode code="N" codeSystem="2.16.840.1.113883.1.11.16926" displayName="normal"/>
   <languageCode code="en-US"/>
   <setId root="2.16.840.1.113883.15.15.200.1" extension="0-1d5e9110a6a64c92976a69e4a60d7cda"/>
-  <versionNumber value="1703273060000"/>
+  <versionNumber value="170327306"/>
   <recordTarget>
     <patientRole>
       <id root="2.16.840.1.113883.15.15.500.1" extension="87f37989294a408897aacd1fc5d8fd16"/>

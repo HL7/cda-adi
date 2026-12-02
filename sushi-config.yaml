@@ -29,7 +29,7 @@ publisher:
 dependencies:
   hl7.cda.uv.core:
     id: ClinicalDocumentArchitecture
-    version: 2.0.2-sd
+    version: 2.0.3-sd
     uri: http://hl7.org/cda/stds/core/ImplementationGuide/hl7.cda.uv.core
   hl7.terminology:
     id: HL7Terminology
@@ -142,37 +142,37 @@ resources:
     description: This example illustrates a basic external entry reference structure that points to an external FHIR entry.
     isExample: true
     profile: http://hl7.org/cda/us/adi/StructureDefinition/ExternalEntryReferenceEntry
-  Binary/ex-AdministrativeInformationSection-1:
+  Binary/ex-AdministrativeInformationSection:
     name: Administrative Information Section Example 1
     description: This example illustrates a basic administrative information section structure.
     isExample: true
     profile: http://hl7.org/cda/us/adi/StructureDefinition/AdministrativeInformationSection
-  Binary/ex-CompletionInformationSection-1:
+  Binary/ex-CompletionInformationSection:
     name: Completion Information Section Example 1
     description: This example illustrates a basic completion information section structure.
     isExample: true
     profile: http://hl7.org/cda/us/adi/StructureDefinition/CompletionInformationSection
-  Binary/ex-CareExperiencePreferencesSection-1:
+  Binary/ex-CareExperiencePreferencesSection:
     name: Care Experience Preferences Section Example 1
     description: This example illustrates a basic care experience preferences section structure.
     isExample: true
     profile: http://hl7.org/cda/us/adi/StructureDefinition/CareExperiencePreferencesSection
-  Binary/ex-TreatmentInterventionPreferencesSection-1:
+  Binary/ex-TreatmentInterventionPreferencesSection:
     name: Treatment Intervention Preferences Section Example 1
     description: This example illustrates a basic treatment intervention preferences section structure.
     isExample: true
     profile: http://hl7.org/cda/us/adi/StructureDefinition/TreatmentInterventionPreferencesSection
-  Binary/ex-UponDeathPreferencesSection-1:
+  Binary/ex-UponDeathPreferencesSection:
     name: Upon Death Preferences Section Example 1
     description: This example illustrates a basic upon death preferences section structure.
     isExample: true
     profile: http://hl7.org/cda/us/adi/StructureDefinition/UponDeathPreferencesSection
-  Binary/ex-WitnessAndNotarySection-1:
+  Binary/ex-WitnessAndNotarySection:
     name: Witness and Notary Section Example 1
     description: This example illustrates a basic witness and notary section structure.
     isExample: true
     profile: http://hl7.org/cda/us/adi/StructureDefinition/WitnessAndNotarySection
-  Binary/ex-AdditionalDocumentationSection-1:
+  Binary/ex-AdditionalDocumentationSection:
     name: Additional Documentation Section Example 1
     description: This example illustrates a basic additional documentation section structure.
     isExample: true
@@ -382,13 +382,13 @@ groups:
       - Binary/ex-CodedPowersGrantedPart
       - Binary/ex-PowersDeniedPart
       - Binary/ex-ExternalEntryReferenceEntry
-      - Binary/ex-AdministrativeInformationSection-1
-      - Binary/ex-CompletionInformationSection-1
-      - Binary/ex-CareExperiencePreferencesSection-1
-      - Binary/ex-TreatmentInterventionPreferencesSection-1
-      - Binary/ex-UponDeathPreferencesSection-1
-      - Binary/ex-WitnessAndNotarySection-1
-      - Binary/ex-AdditionalDocumentationSection-1
+      - Binary/ex-AdministrativeInformationSection
+      - Binary/ex-CompletionInformationSection
+      - Binary/ex-CareExperiencePreferencesSection
+      - Binary/ex-TreatmentInterventionPreferencesSection
+      - Binary/ex-UponDeathPreferencesSection
+      - Binary/ex-WitnessAndNotarySection
+      - Binary/ex-AdditionalDocumentationSection
       - Binary/ex-PersonalACPDocument-2
       - Binary/ex-SourceFormSection-2
       - Binary/ex-PortableMedicalOrdersDocument-1
