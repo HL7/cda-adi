@@ -1,0 +1,8 @@
+The initial description for this template.
+
+<details>
+<summary>Example: Medically Assisted Nutrition Order Entry from <a href="Binary-ex-PortableMedicalOrdersDocument-1.html">Provider-Authored Advance Directive Example 1</a></summary>
+{% capture example_doc %}{% include Binary-ex-PortableMedicalOrdersDocument-1-xml-html.xhtml %}{% endcapture %}
+{% assign example_frag = example_doc | split: 'fragment-start:MedicallyAssistedNutritionOrderEntry-1 --&gt;' | last | split: '#Section.entry">entry</a>&gt;' | first | split: '&lt;/<a href="' | pop | join: '&lt;/<a href="' %}
+<pre class="xml"><code>{{ example_frag }}</code></pre>
+</details>

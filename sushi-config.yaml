@@ -7,7 +7,13 @@ id: hl7.cda.us.adi
 # https://build.fhir.org/ig/HL7/cda-adi/  The part after HL7/ is the github repository name. This link is also reported on the github readme.md as a best practice.
 # https://build.fhir.org/ig/HL7/cda-adi/branches/[branchname] To view a branch if you put no branches, you get main.
 canonical: http://hl7.org/cda/us/adi
-name: CDA-ADI
+# The IG name: must start with an uppercase letter and contain only letters, digits and underscores (_):
+# no spaces, hyphens or periods. Otherwise SUSHI and the IG Publisher report a warning.
+# Proposed practice for CDA Supplemental IGs (a CDA IG that supplements a FHIR IG): start with "CDA_",
+# followed by a name that connects it to the FHIR IG it supplements. Other IGs should not use the CDA_ prefix.
+# Example: this IG supplements the PACIO Advance Directive Interoperability FHIR IG
+# (http://hl7.org/fhir/us/pacio-adi), so its name is CDA_ADI.
+name: CDA_ADI
 title: Advance Healthcare Directive Interoperability (cda-adi)
 # description: Example Implementation Guide for getting started with SUSHI
 status: active # draft | active | retired | unknown
@@ -33,13 +39,18 @@ dependencies:
     uri: http://hl7.org/cda/stds/core/ImplementationGuide/hl7.cda.uv.core
   hl7.terminology:
     id: HL7Terminology
-    version: 6.5.0
+    version: 7.5.0
     uri: http://terminology.hl7.org/ImplementationGuide/hl7.terminology
 # Dependency on corrections to the Advance Directive Existence and Advance Directive Observation Templates introduced in C-CDA version 5.0.0
   hl7.cda.us.ccda:
     id: CCDA
     version: 5.0.0
     uri: http://hl7.org/cda/us/ccda/ImplementationGuide/hl7.cda.us.ccda
+# Dependency needed to IG publishing tools referenced in the 2.0.0 version of the CDA publication template in the ig.ini file
+  hl7.fhir.uv.tools.r5:
+    id: tools
+    version: 1.3.1
+    uri: http://hl7.org/fhir/tools/ImplementationGuide/hl7.fhir.uv.tools
 #   hl7.fhir.us.mcode:
 #     id: mcode
 #     uri: http://hl7.org/fhir/us/mcode/ImplementationGuide/hl7.fhir.us.mcode
@@ -76,7 +87,7 @@ parameters:
     - fsh/entries
     - fsh/invariants
     - fsh/examples 
-  autoload-resource: 'true'
+  autoload-resources: 'true'
   show-inherited-invariants: 'true'
 #
 # The following resources are the xml documents that are being uploaded into this IG to serve as examples.   
@@ -87,171 +98,31 @@ resources:
     description: Patient-authored advance healthcare directive document with a primary and alternative health agent appointed and other sections with untemplated Structured Data.
     isExample: true
     profile: http://hl7.org/cda/us/adi/StructureDefinition/PersonalACPDocument 
-  Binary/ex-SourceFormSection-1:
-    name: Source Form Section Example 1
-    description: This example illustrates a basic source form section structure with a complete source form entry.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/SourceFormSection
-  Binary/ex-Source.Form.Entry-1:
-    name: Source Form Entry Example 1
-    description: Source Form Entry with completion date, Jurisdiction and Title.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/Source.Form.Entry
-  Binary/ex-Jurisdiction.Part:
-    name: Jurisdiction Part Example
-    description: The Jurisdiction Entry carries the relevant state estblished as the jurisdiction for the document, Form Title and Copyright Date and Organization.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/Jurisdiction.Part
-  Binary/ex-Form.Title.Part:
-    name: Form Title Part Example
-    description: The Form Title Entry carries the relevant title of the form and the copyright date and organization.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/Form.Title.Part
-  Binary/ex-HealthcareAgentAppointmentSection-1:
-    name: Healthcare Agent Appointment Section Example 1
-    description: This example illustrates a basic healthcare agent appointment section structure with a complete healthcare agent consent entry.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/HealthcareAgentAppointmentSection
-  Binary/ex-HealthcareAgentConsent.Entry:
-    name: Healthcare Agent Consent Entry Example
-    description: This example illustrates a basic healthcare agent consent entry structure with a complete agent appointment part.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/HealthcareAgentConsent.Entry
-  Binary/ex-AgentAppointmentPart:
-    name: Agent Appointment Part Example
-    description: This example illustrates a basic agent appointment part structure with a complete coded powers granted part.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/AgentAppointmentPart
-  Binary/ex-CodedPowersGrantedPart:
-    name: Coded Powers Granted Part Example
-    description: This example illustrates a basic coded powers granted part structure.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/CodedPowersGrantedPart
-  Binary/ex-PowersGrantedPart:
-    name: Powers Granted Part Example
-    description: This example illustrates a basic powers granted part structure.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/PowersGrantedPart
-  Binary/ex-PowersDeniedPart:
-    name: Powers Denied Part Example
-    description: This example illustrates a basic powers denied part structure.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/PowersDeniedPart
-  Binary/ex-ExternalEntryReferenceEntry:
-    name: External Entry Reference Example
-    description: This example illustrates a basic external entry reference structure that points to an external FHIR entry.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/ExternalEntryReferenceEntry
-  Binary/ex-AdministrativeInformationSection:
-    name: Administrative Information Section Example 1
-    description: This example illustrates a basic administrative information section structure.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/AdministrativeInformationSection
-  Binary/ex-CompletionInformationSection:
-    name: Completion Information Section Example 1
-    description: This example illustrates a basic completion information section structure.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/CompletionInformationSection
-  Binary/ex-CareExperiencePreferencesSection:
-    name: Care Experience Preferences Section Example 1
-    description: This example illustrates a basic care experience preferences section structure.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/CareExperiencePreferencesSection
-  Binary/ex-TreatmentInterventionPreferencesSection:
-    name: Treatment Intervention Preferences Section Example 1
-    description: This example illustrates a basic treatment intervention preferences section structure.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/TreatmentInterventionPreferencesSection
-  Binary/ex-UponDeathPreferencesSection:
-    name: Upon Death Preferences Section Example 1
-    description: This example illustrates a basic upon death preferences section structure.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/UponDeathPreferencesSection
-  Binary/ex-WitnessAndNotarySection:
-    name: Witness and Notary Section Example 1
-    description: This example illustrates a basic witness and notary section structure.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/WitnessAndNotarySection
-  Binary/ex-AdditionalDocumentationSection:
-    name: Additional Documentation Section Example 1
-    description: This example illustrates a basic additional documentation section structure.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/AdditionalDocumentationSection
+    extension:
+      - url: http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format
+        valueCode: application/xml
+      - url: http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-logical
+        valueCanonical: http://hl7.org/cda/us/adi/StructureDefinition/PersonalACPDocument
   Binary/ex-PersonalACPDocument-2:
     name: Person-Authored Advance Directive Example 2
     description: This example illustrates a basic clinical document structure.
     isExample: true
     profile: http://hl7.org/cda/us/adi/StructureDefinition/PersonalACPDocument 
-  Binary/ex-SourceFormSection-2:
-    name: Source Form Section Example 2
-    description: This example illustrates a basic source form section structure with a source form entry that only contains the source form and completion date.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/SourceFormSection
+    extension:
+      - url: http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format
+        valueCode: application/xml
+      - url: http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-logical
+        valueCanonical: http://hl7.org/cda/us/adi/StructureDefinition/PersonalACPDocument
   Binary/ex-PortableMedicalOrdersDocument-1:
     name: Provider-Authored Advance Directive Example 1
     description: This example illustrates a basic clinical document structure.
     isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/PolstPortableMedicalOrdersDocument
-  Binary/ex-PlannedProceduresPMOSection-1:
-    name: Planned Procedures PMO Section Example 1
-    description: This example illustrates a basic planned procedures PMO section structure with a complete cardiopulmonary resuscitation order entry, initial treatment order entry, additional order entry, and medically assisted nutrition order entry.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/PlannedProceduresPMOSection
-  Binary/ex-CardiopulmonaryResuscitationOrderEntry:
-    name: Cardiopulmonary Resuscitation Order Entry Example
-    description: This example illustrates a basic cardiopulmonary resuscitation order entry structure with a complete CPR order detail part and CPR planned procedure part.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/CardiopulmonaryResuscitationOrderEntry
-  Binary/ex-CPROrderDetailPart:
-    name: CPR Order Detail Part Example
-    description: This example illustrates a basic CPR order detail part structure.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/CPROrderDetailPart
-  Binary/ex-CPRPlannedProcedurePart:
-    name: CPR Planned Procedure Part Example
-    description: This example illustrates a basic CPR planned procedure part structure.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/CPRPlannedProcedurePart
-  Binary/ex-InitialTreatmentOrderEntry:
-    name: Initial Treatment Order Entry Example
-    description: This example illustrates a basic initial treatment order entry structure with a complete initial treatment order detail part and initial treatment planned procedure part.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/InitialTreatmentOrderEntry
-  Binary/ex-InitialTreatmentOrderDetailPart:
-    name: Initial Treatment Order Detail Part Example
-    description: This example illustrates a basic initial treatment order detail part structure.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/InitialTreatmentOrderDetailPart
-  Binary/ex-InitialTreatmentPlannedProcedurePart:
-    name: Initial Treatment Planned Procedure Part Example
-    description: This example illustrates a basic initial treatment planned procedure part structure.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/InitialTreatmentPlannedProcedurePart
-  Binary/ex-AdditionalOrderEntry:
-    name: Additional Order Entry Example
-    description: This example illustrates a basic additional order entry structure with a complete additional order planned procedure part.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/AdditionalOrderEntry
-  Binary/ex-AdditionalOrderPlannedProcedurePart:
-    name: Additional Order Planned Procedure Part Example
-    description: This example illustrates a basic additional order planned procedure part structure.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/AdditionalOrderPlannedProcedurePart
-  Binary/ex-MedicallyAssistedNutritionOrderEntry:
-    name: Medically Assisted Nutrition Order Entry Example
-    description: This example illustrates a basic medically assisted nutrition order entry structure with a complete medically assisted nutrition order detail part and medically assisted nutrition planned procedure part.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/MedicallyAssistedNutritionOrderEntry
-  Binary/ex-MedicallyAssistedNutritionOrderDetailPart:
-    name: Medically Assisted Nutrition Order Detail Part Example
-    description: This example illustrates a basic medically assisted nutrition order detail part structure.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/MedicallyAssistedNutritionOrderDetailPart
-  Binary/ex-MedicallyAssistedNutritionPlannedProcedurePart:
-    name: Medically Assisted Nutrition Planned Procedure Part Example
-    description: This example illustrates a basic medically assisted nutrition planned procedure part structure.
-    isExample: true
-    profile: http://hl7.org/cda/us/adi/StructureDefinition/MedicallyAssistedNutritionPlannedProcedurePart
+    profile: http://hl7.org/cda/us/adi/StructureDefinition/PortableMedicalOrdersDocument
+    extension:
+      - url: http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format
+        valueCode: application/xml
+      - url: http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-logical
+        valueCanonical: http://hl7.org/cda/us/adi/StructureDefinition/PortableMedicalOrdersDocument
 #   
 # Option to consider regarding how to assign OIDs
 # valueSets and codeSystems should be given OIDs, this is especially required if that codeSystem or valueSet is going to be used by CDA. IHE has an OID root that is managed https://wiki.ihe.net/index.php/OID_Registration, with a branch assigned to each IHE domain. Each IHE domain should have a page where they manage assignments within their branch. an OID should be assigned to each IG, and that OID placed below so that the IG publisher will manage OID assignment to all valueSets and codeSystems defined in that IG. The IG publisher will create an ./oids.ini in the project root that will need to be checked into your github repository.
@@ -279,7 +150,18 @@ menu:
     Document Reference: document_reference.html
   Artifacts: artifacts.html
   Download and Analysis: download.html
-  Version History: version_history.html
+# Version History
+# The version history page (<canonical>/history.html) is created by the publication process
+# when this IG is first published or balloted. No local or CI build creates it, so a relative
+# link such as "history.html" will be reported as a broken link on every page of the build.
+# After the first publication, uncomment the line below to add a Version History item to the menu.
+# The link MUST be the absolute URL: the value of "canonical:" above, followed by /history.html.
+#   HL7 example: http://hl7.org/cda/us/adi/history.html
+#   IHE example: https://profiles.ihe.net/PCC/ODH/history.html
+# Version History: <canonical>/history.html
+##______________________________
+# proper format for the ADI publication is already provided below. 
+#  Version History: http://hl7.org/cda/us/adi/history.html
   Looking Ahead: looking_ahead.html
 #  
 #
@@ -371,39 +253,8 @@ groups:
     description: All example-related resources
     resources:
       - Binary/ex-PersonalACPDocument-1
-      - Binary/ex-SourceFormSection-1
-      - Binary/ex-Source.Form.Entry-1
-      - Binary/ex-Jurisdiction.Part
-      - Binary/ex-Form.Title.Part
-      - Binary/ex-HealthcareAgentAppointmentSection-1
-      - Binary/ex-HealthcareAgentConsent.Entry
-      - Binary/ex-AgentAppointmentPart
-      - Binary/ex-PowersGrantedPart
-      - Binary/ex-CodedPowersGrantedPart
-      - Binary/ex-PowersDeniedPart
-      - Binary/ex-ExternalEntryReferenceEntry
-      - Binary/ex-AdministrativeInformationSection
-      - Binary/ex-CompletionInformationSection
-      - Binary/ex-CareExperiencePreferencesSection
-      - Binary/ex-TreatmentInterventionPreferencesSection
-      - Binary/ex-UponDeathPreferencesSection
-      - Binary/ex-WitnessAndNotarySection
-      - Binary/ex-AdditionalDocumentationSection
       - Binary/ex-PersonalACPDocument-2
-      - Binary/ex-SourceFormSection-2
       - Binary/ex-PortableMedicalOrdersDocument-1
-      - Binary/ex-PlannedProceduresPMOSection-1
-      - Binary/ex-CardiopulmonaryResuscitationOrderEntry
-      - Binary/ex-CPROrderDetailPart
-      - Binary/ex-CPRPlannedProcedurePart
-      - Binary/ex-InitialTreatmentOrderEntry
-      - Binary/ex-InitialTreatmentOrderDetailPart
-      - Binary/ex-InitialTreatmentPlannedProcedurePart
-      - Binary/ex-AdditionalOrderEntry
-      - Binary/ex-AdditionalOrderPlannedProcedurePart
-      - Binary/ex-MedicallyAssistedNutritionOrderEntry
-      - Binary/ex-MedicallyAssistedNutritionOrderDetailPart
-      - Binary/ex-MedicallyAssistedNutritionPlannedProcedurePart
 
 # ╭───────────────────────────Less Common Implementation Guide Properties──────────────────────────╮
 # │  Uncomment the properties below to configure additional properties on the ImplementationGuide  │

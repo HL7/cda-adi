@@ -1,31 +1,32 @@
 == Suppressed Messages ==
  
-# 01 Experimental and Draft Code systems from base FHIR
+# 01 Suppressed by CDA-core-sd: "We want to fix a bunch of coded fields." CDA core and C-CDA deliberately use fixed[x] on coded attributes (classCode, moodCode, typeCode, inversionInd, typeId.root); this IG follows the same convention. For these single-value attributes fixed[x] and pattern[x] validate identically, so the concern behind eld-24 (fixed being too strict on complex types) does not apply.
+Constraint failed: eld-24: 'pattern[x] should be used rather than fixed[x] (fixed.exists().not())'%
+
+# 02 Suppressed by CDA-core-sd: "CDA type names are all UpperCamelCase". CDA core deliberately suppresses this constraint. CDA element and attribute names come from the CDA XML schema, e.g. the uppercase "ID" attribute (Section.ID, ObservationMedia.ID); renaming them to FHIR's lowerCamelCase convention would break real CDA documents.
+Constraint failed: eld-20: 'The first component of the path should be UpperCamelCase.%
+
+# 03 Experimental FHIR core code system used for path-resource parameters in the ImplementationGuide resource for this IG: Each path-resource parameter in sushi-config.yaml is written by SUSHI using the FHIR core code system guide-parameter-code, which is marked as experimental in FHIR R5 (5.0.0) only (not in R4 or the R6 ballots). The reference cannot be avoided by the IG author, so this suppression should remain until this IG is published on a FHIR version other than R5.
 Reference to experimental CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
 
-# 02 Version pinning messages
+# 04 Information messages from the pin-canonicals parameter: sushi-config.yaml sets pin-canonicals: pin-multiples. When a canonical reference without a version matches more than one version in the IG's dependencies, the IG Publisher writes the chosen version into the reference and logs "Pinned the version of <url> to <version> from choices of ...". This is the intended result of that setting, not a problem in the IG.
 Pinned the version of %
 
-# 03 Constraint inherited from C-CDA
-Constraint failed: eld-24: 'pattern[x] should be used rather than fixed[x]' (defined in http://hl7.org/fhir/StructureDefinition/ElementDefinition) (Best Practice Recommendation)
+# 05 FHIR version mix in dependencies: This IG is published on FHIR R5, but some of its dependencies are published using FHIR R4. The IG Publisher reports each package that does not match the current guide's FHIR Version as an error. This is expected. Dependencies are maintained and published on their own schedules and FHIR versions, and a CDA IG uses them mainly for terminology (value sets and code systems), which does not change meaning between R4 and R5. The CDA profiles are logical models of CDA, so the version mix reflects the publishing tooling, not a change to the CDA structure definitions.
+This IG is for FHIR version 5.0.0, while the package %
+This IG is for FHIR version 5.0.0, while the IG %
 
-# 04 Duplicate anchor ids produced by publisher - see if this can be fixed in a future release of the template
+# 06 Duplicate HTML ids on profile pages (template issue): hl7.cda.template includes each profile's differential table twice on its page, so every HTML id in that table appears twice. The IG Publisher reports the same problem as "duplicate anchor Ids" in older versions and "duplicate element ids" in newer versions; both suppressions below cover this one issue. It is not caused by the IG content and cannot be fixed by the author. See if this can be fixed in a future release of the template.
 The html source has duplicate anchor Ids:%
+The html source has duplicate element ids:%
 
-# 05 This is a guide that uses FHIR v5 that references guides that are FHIR v4
-This IG is for FHIR version 5.0.0, while the package 'hl7.terminology#5.2.0' is for FHIR version 4.0.1
-This IG is for FHIR version 5.0.0, while the IG 'hl7.fhir.us.core#8.0.0' is for FHIR version 4.0.1
-This IG is for FHIR version 5.0.0, while the package 'hl7.fhir.us.core#8.0.0' is for FHIR version 4.0.1
-This IG is for FHIR version 5.0.0, while the package 'hl7.fhir.uv.smart-app-launch#2.2.0' is for FHIR version 4.0.1
+# 07 Malformed HTML in the page footer (template issue): the footer in hl7.cda.template 2.0.0 (includes/_append.fragment-footer.html) closes the "Version History" link with an extra </a>, so every page of the IG is reported as not well formed. It is not caused by the IG content and cannot be fixed by the author. See if this can be fixed in a future release of the template.
+The html source is not well formed: Found "</a>" expecting "</span>"%
 
-# 06 Suppressed by CDA-core-sd: "We want to fix a bunch of coded fields."
-Constraint failed: eld-24: 'pattern[x] should be used rather than fixed[x] (fixed.exists().not())' (defined in http://hl7.org/fhir/StructureDefinition/ElementDefinition) (Best Practice Recommendation)
+# 08 Experimental value sets inherited from C-CDA: profiles derived from C-CDA (e.g. through the US Realm Header) inherit bindings to value sets that are marked experimental, such as c80-practice-codes. The IG Publisher warns because this IG's profiles are not marked experimental. The bindings come from C-CDA and cannot be changed by this IG.
+%which is experimental, but this structure is not labeled as experimental
 
-# 07 Suppressed by CDA-core-sd: "CDA type names are all UpperCamelCase"
-Constraint failed: eld-20: 'The first component of the path should be UpperCamelCase. Additional components (following a '.') should be lowerCamelCase. If this syntax is not adhered to, code generation tools may be broken. Logical models may be less concerned about this implication. (path.matches('^[A-Za-z][A-Za-z0-9]{0,63}(\\.[a-z][A-Za-z0-9]{0,63}(\\[x])?)*$'))' (defined in http://hl7.org/fhir/StructureDefinition/ElementDefinition)
+# 09 Broken CSV and Excel links on profile pages (template issue): the profile page layout in hl7.cda.template 2.0.0 (layouts/layout-profile.html) links to each profile's CSV and Excel files without "../". The IG Publisher builds pages into a language folder (en/) while those files stay at the root of the output, so every profile page reports 2 broken links. It is not caused by the IG content and cannot be fixed by the author. See if this can be fixed in a future release of the template.
+%.csv' for "CSV" cannot be resolved
+%.xlsx' for "Excel" cannot be resolved
 
-#08 This error can only be resolved by cda-core-sd
-The Extension 'http://hl7.org/fhir/tools/StructureDefinition/type-profile-style' definition allows for the types [code] but found type uri
-
-#09 CHECK WITH SDWG - 
-No definition could be found for URL value 'cda'

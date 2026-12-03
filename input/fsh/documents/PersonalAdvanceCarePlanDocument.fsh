@@ -139,22 +139,22 @@ may or may not include machine processable encoded entries.
 * component.structuredBody.component[care-experience-preferences].section ^short = "Person's conditional care experience preferences"
 * component.structuredBody.component[care-experience-preferences].section ^comment = "SHOULD contain 0..* Care Experience Preference Entry."
 
-* component.structuredBody.component[source-form].section only Upon_Death_Preferences_Section
-* component.structuredBody.component[source-form].section ^short = "Person's preferences if they should pass away--burial arrangements, actions to be taken after their death, etc."
-* component.structuredBody.component[source-form].section ^comment = "SHOULD contain 0..* Care Experience Preference Entry where the precondition is death."
+* component.structuredBody.component[upon-death-preferences].section only Upon_Death_Preferences_Section
+* component.structuredBody.component[upon-death-preferences].section ^short = "Person's preferences if they should pass away--burial arrangements, actions to be taken after their death, etc."
+* component.structuredBody.component[upon-death-preferences].section ^comment = "SHOULD contain 0..* Care Experience Preference Entry where the precondition is death."
 
-* component.structuredBody.component[source-form].section only Additional_Documentation_Section
-* component.structuredBody.component[source-form].section ^short = "Information about additional relevant advance healthcare directive documents and where they can be accessed"
-* component.structuredBody.component[source-form].section ^comment = "SHOULD contain 0..* Advance Healthcare Directive Observation Entry."
+* component.structuredBody.component[additional-documentation].section only Additional_Documentation_Section
+* component.structuredBody.component[additional-documentation].section ^short = "Information about additional relevant advance healthcare directive documents and where they can be accessed"
+* component.structuredBody.component[additional-documentation].section ^comment = "SHOULD contain 0..* Advance Healthcare Directive Observation Entry."
 
 * component.structuredBody.component[administrative-information].section only Administrative_Information_Section
 * component.structuredBody.component[administrative-information].section ^short = "Information collected for administrative reasons"
 * component.structuredBody.component[administrative-information].section ^comment = "SHOULD contain 0..* Advance Healthcare Directive Observation Entry."
 
-* component.structuredBody.component[source-form].section only Completion_Information_Section
-* component.structuredBody.component[source-form].section ^short = "Requirements to complete a valid document"
-* component.structuredBody.component[source-form].section ^comment = "SHOULD contain 0..* Clause Observation Entry. SHOULD contain 0..1 Esignature ObservationMedia Entry where the id references the associated authenticator in the header."
+* component.structuredBody.component[completion-information].section only Completion_Information_Section
+* component.structuredBody.component[completion-information].section ^short = "Requirements to complete a valid document"
+* component.structuredBody.component[completion-information].section ^comment = "SHOULD contain 0..* Clause Observation Entry. SHOULD contain 0..1 Esignature ObservationMedia Entry where the id references the associated authenticator in the header."
 
-* component.structuredBody.component[source-form].section only Witness_And_Notary_Section
-* component.structuredBody.component[source-form].section ^short = "Person's signature and Information about Witnesses or Notary required to complete a valid document"
-* component.structuredBody.component[source-form].section ^comment = "SHOULD contain 0..* Esignature ObservationMedia Entry where the id references the associated authenticator in the header."
+* component.structuredBody.component[witness-and-notary].section only Witness_And_Notary_Section
+* component.structuredBody.component[witness-and-notary].section ^short = "Person's signature and Information about Witnesses or Notary required to complete a valid document"
+* component.structuredBody.component[witness-and-notary].section ^comment = "SHOULD contain 0..* Esignature ObservationMedia Entry where the id references the associated authenticator in the header."

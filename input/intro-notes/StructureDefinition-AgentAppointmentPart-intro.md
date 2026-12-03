@@ -1,0 +1,15 @@
+The initial description for this template.
+
+<details>
+<summary>Example: Agent Appointment Part of the ADI Healthcare Agent Consent Entry (1 of 2) from <a href="Binary-ex-PersonalACPDocument-1.html">Person-Authored Advance Directive Example 1</a></summary>
+{% capture example_doc %}{% include Binary-ex-PersonalACPDocument-1-xml-html.xhtml %}{% endcapture %}
+{% assign example_frag = example_doc | split: 'fragment-start:AgentAppointmentPart-1 --&gt;' | last | split: '#Act.entryRelationship">entryRelationship</a>&gt;' | first | split: '&lt;/<a href="' | pop | join: '&lt;/<a href="' %}
+<pre class="xml"><code>{{ example_frag }}</code></pre>
+</details>
+
+<details>
+<summary>Example: Agent Appointment Part of the ADI Healthcare Agent Consent Entry (2 of 2) from <a href="Binary-ex-PersonalACPDocument-1.html">Person-Authored Advance Directive Example 1</a></summary>
+{% capture example_doc %}{% include Binary-ex-PersonalACPDocument-1-xml-html.xhtml %}{% endcapture %}
+{% assign example_frag = example_doc | split: 'fragment-start:AgentAppointmentPart-2 --&gt;' | last | split: '#Act.entryRelationship">entryRelationship</a>&gt;' | first | split: '&lt;/<a href="' | pop | join: '&lt;/<a href="' %}
+<pre class="xml"><code>{{ example_frag }}</code></pre>
+</details>

@@ -1,0 +1,8 @@
+The initial description for this template.
+
+<details>
+<summary>Example: Jurisdiction Part of the ADI Source Form Entry from <a href="Binary-ex-PersonalACPDocument-1.html">Person-Authored Advance Directive Example 1</a></summary>
+{% capture example_doc %}{% include Binary-ex-PersonalACPDocument-1-xml-html.xhtml %}{% endcapture %}
+{% assign example_frag = example_doc | split: 'fragment-start:Jurisdiction.Part-1 --&gt;' | last | split: '#ObservationMedia.entryRelationship">entryRelationship</a>&gt;' | first | split: '&lt;/<a href="' | pop | join: '&lt;/<a href="' %}
+<pre class="xml"><code>{{ example_frag }}</code></pre>
+</details>
