@@ -28,8 +28,7 @@ Optionally, the document may contain sections for form completion information wh
 """
 
 // C-CDA uses a RuleSet * insert LogicalModelTemplate(polst-pmo, 2.16.840.1.113883.9.275.1, 2026-08-28)
-// ANDREA: Why templateId 3..*?
-* templateId 3..*
+* templateId 2..*
 * templateId contains pmo 1..1
 * templateId[pmo].root = "2.16.840.1.113883.9.275.1"
 * templateId[pmo].extension = "2026-08-28"

@@ -29,9 +29,8 @@ Optionally, the document may contain sections for treatment intervention prefere
 """
 
 // C-CDA uses a RuleSet * insert LogicalModelTemplate(personal-acp, 2.16.840.1.113883.4.823.1.1.1, 2026-08-28  We can't figure out how this works.)
-// ANDREA: Why templateId 3..*?
 //Count the number of templates that are required in the parent and add more as specified here, or just specify this one and allow more.
-* templateId 3..*
+* templateId 2..*
 * templateId contains personal-acp 1..1
 * templateId[personal-acp].root = "2.16.840.1.113883.4.823.1.1.1"
 * templateId[personal-acp].extension = "2026-08-28"
