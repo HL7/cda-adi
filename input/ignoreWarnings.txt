@@ -30,3 +30,5 @@ The html source is not well formed: Found "</a>" expecting "</span>"%
 %.csv' for "CSV" cannot be resolved
 %.xlsx' for "Excel" cannot be resolved
 
+# 10 Duplicate OID for the NUCC provider taxonomy (dependency issue): CDA identifies code systems by OID, and two code systems in this IG's dependencies use the NUCC Health Care Provider Taxonomy OID 2.16.840.1.113883.6.101 (http://nucc.org/provider-taxonomy and the older http://terminology.hl7.org/CodeSystem/v3-nuccProviderCodes). The IG Publisher chooses http://nucc.org/provider-taxonomy, which is correct, and reports that it had to choose. It is not caused by the IG content and cannot be fixed by the author.
+The OID '2.16.840.1.113883.6.101' matches multiple resources%
