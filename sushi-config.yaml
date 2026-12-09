@@ -105,7 +105,7 @@ resources:
         valueCanonical: http://hl7.org/cda/us/adi/StructureDefinition/PersonalACPDocument
   Binary/ex-PersonalACPDocument-2:
     name: Person-Authored Advance Directive Example 2
-    description: This example illustrates a basic clinical document structure.
+    description: This example illustrates a Patient-authored advance healthcare directive document with a Source Form section only. It has an empty Healthcare Agent Section.
     isExample: true
     profile: http://hl7.org/cda/us/adi/StructureDefinition/PersonalACPDocument 
     extension:
@@ -115,7 +115,7 @@ resources:
         valueCanonical: http://hl7.org/cda/us/adi/StructureDefinition/PersonalACPDocument
   Binary/ex-PortableMedicalOrdersDocument-1:
     name: Provider-Authored Advance Directive Example 1
-    description: This example illustrates a basic clinical document structure.
+    description: This example illustrates a Portable Medical Order.
     isExample: true
     profile: http://hl7.org/cda/us/adi/StructureDefinition/PortableMedicalOrdersDocument
     extension:
