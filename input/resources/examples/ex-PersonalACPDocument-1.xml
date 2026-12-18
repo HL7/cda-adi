@@ -202,6 +202,7 @@
         <postalCode partType="ZIP">48214</postalCode>
         <country nullFlavor="NI"/>
       </addr>
+      <telecom value="tel:+15555550011" use="MC"/>
       <assignedPerson classCode="PSN" determinerCode="INSTANCE">
         <name use="L">
           <given partType="GIV">Howard</given>
@@ -234,6 +235,7 @@
         <postalCode partType="ZIP">48214</postalCode>
         <country nullFlavor="NI"/>
       </addr>
+      <telecom value="tel:+15555550001" use="MC"/>
       <assignedPerson classCode="PSN" determinerCode="INSTANCE">
         <name use="L">
           <given partType="GIV">Tanya</given>
@@ -278,7 +280,7 @@
           <title mediaType="text/plain" representation="TXT">Power of Attorney and Living
             Will</title>
           <text>
-            <content ID="Jurisdiction-Copyright">
+            <content ID="Jurisdiction">
               <content ID="JurisdictionLabel">Juriscition:</content>
               <content ID="JurisdictionState">MI</content>
             </content><br/>
@@ -289,7 +291,7 @@
             </content><br/>
             <content ID="Copyright">
               <content>Copyright Organization Name: </content>
-              <content ID="CopyrightOrganization">State of Michigan, Health and Human
+              <content ID="CopyrightOrganization">2026 State of Michigan, Health and Human
                 Services</content>
             </content><br/><br/>
             <renderMultiMedia referencedObject="SourceForm"/>
@@ -319,8 +321,10 @@
                     </originalText>
                   </code>
                   <text>
-                    <reference value="#Jurisdiction-Copyright"/>
+                    <reference value="#Jurisdiction"/>
                   </text>
+                  <statusCode code="completed"/>
+                  <effectiveTime value="20231222115341.000-0500"/>
                   <value xsi:type="CD" code="MI" codeSystem="2.16.840.1.113883.3.88.12.80.1"
                     codeSystemName="USPS State Codes" displayName="Michigan">
                     <originalText>
@@ -344,15 +348,17 @@
                   <text>
                     <reference value="#FormType"/>
                   </text>
+                  <statusCode code="completed"/>
+                  <effectiveTime value="20231222115341.000-0500"/>
                   <value xsi:type="ED">
                     <reference value="#FormTypeTitle"/>
                   </value>
                   <author>
                     <!-- Copyright Entry -->
                     <templateId root="2.16.840.1.113883.4.823.1.4.25" extension="2026-08-28"/>
-                    <time value="2026"/>
+                    <time value="2026"/> <!-- Copyright date -->
                     <assignedAuthor>
-                      <id/>
+                      <id root="2.16.840.1.113883.15.15.300.2" extension="25" assigningAuthorityName="MyDirectives"/>
                       <representedOrganization>
                         <name>State of Michigan, Health and Human Services</name>
                       </representedOrganization>
