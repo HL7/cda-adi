@@ -25,7 +25,8 @@
   <confidentialityCode code="N" codeSystem="2.16.840.1.113883.1.11.16926" displayName="normal"/>
   <languageCode code="en-US"/>
   <setId root="2.16.840.1.113883.15.15.200.1" extension="14539-1d5e9110a6a64c92976a69e4a60d8cda"/>
-  <versionNumber value="174670073"/>
+  <!--<versionNumber value="1746715136222"/>-->  <!-- INT implementation Bug in CDA SD Version -->
+  <versionNumber value="1746715136"/>
   <recordTarget>
     <patientRole>
       <id root="2.16.840.1.113883.15.15.500.1" extension="1d5e9110a6a64c92976a69e4a60d7cda"
@@ -70,12 +71,12 @@
     </patientRole>
   </recordTarget>
   <author>
+    <templateId root="2.16.840.1.113883.10.20.22.5.6" extension="2019-10-01"/>       <!-- Provenance Author -->
     <functionCode code="405279007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMEDCT"
       displayName="Attending Physician"/>
     <!-- Relationship to Patient -->
     <time value="20250508"/>
     <assignedAuthor>
-      <templateId root="2.16.840.1.113883.10.20.22.5.6" extension="2019-10-01"/>       <!-- Provenance Author -->
       <id root="2.16.840.1.113883.15.15.600.1" extension="ca87518a8845413faca9206e5a83c08d"/>
       <id root="2.16.840.1.113883.4.6" extension="4567890122" assigningAuthorityName="NPPES"/> <!-- NPI Number  assigned by NPPES-->
       <sdtc:identifiedBy typeCode="REL">
@@ -323,7 +324,9 @@
                     <reference value="#Jurisdiction"/>
                   </text>
                   <statusCode code="completed"/>
-                  <effectiveTime value="20231222115341.000-0500"/>
+                  <effectiveTime>
+                    <low value="20231222115341.000-0500"/>
+                  </effectiveTime>
                   <value xsi:type="CD" code="MI" codeSystem="2.16.840.1.113883.3.88.12.80.1"
                     codeSystemName="USPS State Codes" displayName="Michigan">
                     <originalText>

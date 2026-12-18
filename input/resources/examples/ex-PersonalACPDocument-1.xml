@@ -25,7 +25,8 @@
   <confidentialityCode code="N" codeSystem="2.16.840.1.113883.1.11.16926" displayName="normal"/>
   <languageCode code="en-US"/>
   <setId root="2.16.840.1.113883.15.15.200.1" extension="0-1d5e9110a6a64c92976a69e4a60d7cda"/>
-  <versionNumber value="170327306"/>
+  <!--<versionNumber value="1703264021000"/>--> <!-- INT implementation Bug in CDA SD Version -->
+  <versionNumber value="1703264021"/>
   <recordTarget>
     <patientRole>
       <id root="2.16.840.1.113883.15.15.500.1" extension="87f37989294a408897aacd1fc5d8fd16"/>
@@ -324,7 +325,9 @@
                     <reference value="#Jurisdiction"/>
                   </text>
                   <statusCode code="completed"/>
-                  <effectiveTime value="20231222115341.000-0500"/>
+                  <effectiveTime>
+                    <low value="20231222115341.000-0500"/>
+                  </effectiveTime>
                   <value xsi:type="CD" code="MI" codeSystem="2.16.840.1.113883.3.88.12.80.1"
                     codeSystemName="USPS State Codes" displayName="Michigan">
                     <originalText>
